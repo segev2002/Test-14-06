@@ -1,0 +1,10 @@
+/* AddMeeting uses shared .form-page styles from index.css */
+/* Page-specific accent header line */
+.form-page h1::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 10px;
+}

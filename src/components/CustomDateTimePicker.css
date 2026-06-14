@@ -1,0 +1,218 @@
+.cdtp {
+  position: relative;
+}
+
+.cdtp__input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0 16px;
+  min-height: 62px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+.cdtp__input:hover {
+  border-color: #aaa;
+}
+.cdtp--error .cdtp__input {
+  border-color: #ff4444;
+}
+
+.cdtp__value {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.cdtp__value--empty {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.cdtp__icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── Popup ── */
+.cdtp__popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 999;
+  display: flex;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+/* ── Calendar section ── */
+.cdtp__cal {
+  padding: 16px;
+  width: 268px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+}
+
+.cdtp__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cdtp__nav-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.cdtp__nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+.cdtp__nav-btn:hover {
+  background: rgba(0, 255, 163, 0.12);
+  color: var(--accent);
+}
+
+/* ── Grid ── */
+.cdtp__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cdtp__day-hdr {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 4px 0 6px;
+  text-transform: uppercase;
+}
+.cdtp__day {
+  aspect-ratio: 1;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+}
+.cdtp__day:hover:not(.cdtp__day--dis):not(.cdtp__day--sel) {
+  background: rgba(0, 255, 163, 0.18);
+}
+.cdtp__day--other {
+  color: #ccc;
+}
+.cdtp__day--today {
+  border: 2px solid var(--accent);
+  font-weight: 700;
+}
+.cdtp__day--sel {
+  background: var(--accent) !important;
+  color: #000 !important;
+  font-weight: 700;
+}
+.cdtp__day--dis {
+  color: #ddd;
+  cursor: default;
+}
+
+/* ── Footer ── */
+.cdtp__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.cdtp__footer-btn {
+  background: none;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.cdtp__footer-btn:hover {
+  color: var(--text);
+  background: #f5f5f5;
+}
+.cdtp__footer-btn--accent {
+  color: var(--accent);
+}
+.cdtp__footer-btn--accent:hover {
+  background: rgba(0, 255, 163, 0.1);
+  color: #00bb77;
+}
+
+/* ── Time section ── */
+.cdtp__time {
+  display: flex;
+  width: 160px;
+  flex-shrink: 0;
+}
+.cdtp__time-col {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 330px;
+  border-left: 1px solid var(--border);
+  scroll-behavior: smooth;
+}
+.cdtp__time-col::-webkit-scrollbar {
+  width: 5px;
+}
+.cdtp__time-col::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cdtp__time-col::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+.cdtp__time-col::-webkit-scrollbar-thumb:hover {
+  background: #00cc88;
+}
+.cdtp__time-btn {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.12s, color 0.12s;
+}
+.cdtp__time-btn:hover:not(.cdtp__time-btn--sel) {
+  background: rgba(0, 255, 163, 0.12);
+  color: var(--text);
+}
+.cdtp__time-btn--sel {
+  background: var(--accent) !important;
+  color: #000 !important;
+  font-weight: 700;
+}

@@ -1,0 +1,70 @@
+.dtp-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dtp-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.15);
+}
+.dtp-wrap.dtp-error {
+  border-color: #ff4444;
+}
+.dtp-wrap.dtp-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.15);
+}
+
+.dtp-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 0 14px;
+  gap: 10px;
+  min-height: 52px;
+}
+
+.dtp-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.dtp-wrap:focus-within .dtp-icon {
+  color: var(--accent);
+}
+
+.dtp-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* Remove default browser styling on date/time fields */
+.dtp-input::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+  filter: invert(60%) sepia(80%) saturate(600%) hue-rotate(100deg) brightness(0.9);
+}
+.dtp-input::-webkit-inner-spin-button,
+.dtp-input::-webkit-clear-button {
+  display: none;
+}
+
+.dtp-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border);
+  flex-shrink: 0;
+}
